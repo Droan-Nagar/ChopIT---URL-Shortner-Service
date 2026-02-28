@@ -6,7 +6,9 @@ const urlRoute = require("./routes/url");
 const app = express();
 const URL = require("./models/url");
 const StaticRoute = require("./routes/staticRouter");
+const cors = require("cors");
 
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -37,6 +39,6 @@ app.get("/:shortId", async (req, res) => {
   res.redirect(entry.redirectURL);
 });
 
-app.listen(ServerConfig.PORT, () => {
-  console.log("We are able to connect with PORT,", ServerConfig.PORT);
+app.listen(5000, () => {
+  console.log("We are able to connect with PORT");
 });
